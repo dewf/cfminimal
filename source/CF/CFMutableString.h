@@ -41,10 +41,8 @@ namespace cf {
 		}
 
 		virtual std::string toString() const override {
-			char buffer[1024];
-			auto x = utf8::utf16to8(str);
-			snprintf(buffer, 1024, "MutableString@%p: {%s} [%s]", this, x.c_str(), Object::toString().c_str());
-			return std::string(buffer);
+			auto x = getUtf8String();
+			return sprintfToStdString("MutableString@%p: {%s} [%s]", this, x.c_str(), Object::toString().c_str());
 		}
 
 		StringRef copy() override {

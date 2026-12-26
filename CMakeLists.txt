@@ -1,15 +1,14 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
 project(cfminimal LANGUAGES CXX)
 
 if(NOT DEFINED CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 14)
+    set(CMAKE_CXX_STANDARD 23)
 endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CFMINIMAL_SOURCES
     source/AbstractRangeManager.cpp
-    source/util.cpp
     source/CF/CFArray.cpp
     source/CF/CFAttributedString.cpp
     source/CF/CFBoolean.cpp
@@ -28,7 +27,6 @@ set(CFMINIMAL_SOURCES
 set(CFMINIMAL_HEADERS
     source/AbstractRangeManager.h
     source/cfminimal.h
-    source/util.h
     source/CF/CFArray.h
     source/CF/CFAttributedString.h
     source/CF/CFBoolean.h
@@ -56,7 +54,7 @@ target_include_directories(cfminimal
         "${CMAKE_CURRENT_SOURCE_DIR}/source"
 )
 
-target_compile_features(cfminimal PUBLIC cxx_std_14)
+target_compile_features(cfminimal PUBLIC cxx_std_23)
 
 set_target_properties(cfminimal PROPERTIES
     CXX_EXTENSIONS OFF

@@ -20,7 +20,7 @@ namespace cf {
 	class Exception : public std::exception {
 		std::string _reason;
 	public:
-		const char* what() const throw() override {
+		const char* what() const noexcept override {
 			return _reason.c_str();
 		}
 		Exception(const char* reason) {

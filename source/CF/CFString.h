@@ -3,11 +3,6 @@
 
 #include "CFObject.h"
 
-#include "../util.h"
-
-#define UTF_CPP_CPLUSPLUS 201103L
-#include "../3rdparty/utfcpp/utf8.h"
-
 namespace cf {
 
 	// STRING CLASS ====================================
@@ -26,10 +21,12 @@ namespace cf {
 			:str(other.str) {}
 
 		// createWithCString
-		String(const char *cStr) {
-		    str = utf8::utf8to16(cStr);
-		}
+		String(const char *cStr);
+		String(const char8_t *cStr);
 		inline static StringRef createWithCString(const char *cStr) {
+			return new String(cStr);
+		}
+		inline static StringRef createWithCString(const char8_t *cStr) {
 			return new String(cStr);
 		}
 
@@ -41,17 +38,15 @@ namespace cf {
 			return new String(source, range);
 		}
 
-		CFIndex getLength() { return (CFIndex)str.length(); }
+		CFIndex getLength() const { return (CFIndex)str.length(); }
 
 		CFRange find(StringRef toFind, CFStringCompareFlags compareOptions);
 
-		std::u16string getUtf16String() {
-		    return str;
+		std::u16string getUtf16String() const {
+			return str;
 		}
 
-		std::string getUtf8String() {
-		    return utf8::utf16to8(str);
-		}
+		std::string getUtf8String() const;
 
 		virtual bool operator <(const Object &b) const override {
 			auto other_str = (String &)b;
@@ -59,7 +54,7 @@ namespace cf {
 		}
 
 		virtual std::string toString() const override {
-		    auto utf8 = utf8::utf16to8(str);
+			auto utf8 = getUtf8String();
 			return sprintfToStdString("String@%p: {%s} [%s]", this, utf8.c_str(), Object::toString().c_str());
 		}
 
@@ -71,6 +66,7 @@ namespace cf {
 		MutableStringRef createMutableCopy(); // defined in cpp because of circular dependencies
 
 		static StringRef makeConstantString(const char *cStr); // defined in the .cpp file because of some static variable stuff we don't expose here (annoying compiler warnings)
+		static StringRef makeConstantString(const char8_t *cStr);
 
 		RETAIN_AND_AUTORELEASE(String);
 		WEAKREF_MAKE(String);
