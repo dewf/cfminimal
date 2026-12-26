@@ -1,5 +1,5 @@
 ﻿#include <stdio.h>
-#include "../../../source/CF/CFTypes.h"
+#include "CF/CFTypes.h"
 
 using namespace cf;
 

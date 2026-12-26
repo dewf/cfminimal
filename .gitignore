@@ -1,2 +1,21 @@
-.vs/
+# Build directories
+build/
+out/
+cmake-build-*/
 
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# IDEs & editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
