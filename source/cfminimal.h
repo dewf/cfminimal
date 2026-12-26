@@ -1,69 +1,48 @@
-#ifndef __CFMINIMAL_H__
-#define __CFMINIMAL_H__
+#pragma once
 
-#ifdef _WIN32
-#   define CF_PLATFORM_WINDOWS
-#elif defined __linux__
-#   define CF_PLATFORM_LINUX
-#endif
+#include <cstddef>
 
-#ifdef CF_PLATFORM_WINDOWS
-#   define CFMINIMAL_API  // currently not building this as a DLL ...
-#   ifdef _WIN64
-typedef __int64 ssize_t;
-#   else
-typedef __int32 ssize_t;
-#   endif
-#   include <Windows.h> // for CDECL
-#elif defined CF_PLATFORM_LINUX
-#   define CFMINIMAL_API __attribute__((visibility("default")))
-#   define CDECL
-#   include <sys/types.h> // for ssize_t
-#endif
+// Minimal Core Foundation types & helpers
+using CFTypeRef = const void *;
 
-// Minimal Core Foundation stuff ======
-typedef const void *CFTypeRef;
+using CFIndex = std::ptrdiff_t;
+inline constexpr CFIndex kCFNotFound = -1;
 
-typedef ssize_t CFIndex;
-const CFIndex kCFNotFound = -1;
-typedef struct {
+struct CFRange {
 	CFIndex location;
 	CFIndex length;
-} CFRange;
-const CFRange CFRangeZero{ 0, 0 };
+};
+inline constexpr CFRange CFRangeZero{ 0, 0 };
 
-inline CFRange CDECL CFRangeMake(CFIndex location, CFIndex length)
-{
-	CFRange ret;
-	ret.location = location;
-	ret.length = length;
-	return ret;
+constexpr CFRange CFRangeMake(CFIndex location, CFIndex length) {
+	return { location, length };
 }
-inline CFIndex CFRangeEnd(CFRange range) {
+
+constexpr CFIndex CFRangeEnd(CFRange range) {
 	return range.location + range.length;
 }
 
 enum {
 	kCFCompareCaseInsensitive = 1,
-	kCFCompareBackwards = 4,		/* Starting from the end of the string */
-	kCFCompareAnchored = 8,		    /* Only at the specified starting point */
-	kCFCompareNonliteral = 16,		/* If specified, loose equivalence is performed (o-umlaut == o, umlaut) */
-	kCFCompareLocalized = 32,		/* User's default locale is used for the comparisons */
-	kCFCompareNumerically = 64,		/* Numeric comparison is used; that is, Foo2.txt < Foo7.txt < Foo25.txt */
+	kCFCompareBackwards = 4,              /* Starting from the end of the string */
+	kCFCompareAnchored = 8,               /* Only at the specified starting point */
+	kCFCompareNonliteral = 16,            /* If specified, loose equivalence is performed (o-umlaut == o, umlaut) */
+	kCFCompareLocalized = 32,             /* User's default locale is used for the comparisons */
+	kCFCompareNumerically = 64,           /* Numeric comparison is used; that is, Foo2.txt < Foo7.txt < Foo25.txt */
 	kCFCompareDiacriticInsensitive = 128, /* If specified, ignores diacritics (o-umlaut == o) */
-	kCFCompareWidthInsensitive = 256, /* If specified, ignores width differences ('a' == UFF41) */
-	kCFCompareForcedOrdering = 512 /* If specified, comparisons are forced to return either kCFCompareLessThan or kCFCompareGreaterThan if the strings are equivalent but not strictly equal, for stability when sorting (e.g. "aaa" > "AAA" with kCFCompareCaseInsensitive specified) */
+	kCFCompareWidthInsensitive = 256,     /* If specified, ignores width differences ('a' == UFF41) */
+	kCFCompareForcedOrdering = 512        /* If specified, comparisons are forced to return either kCFCompareLessThan or kCFCompareGreaterThan if the strings are equivalent but not strictly equal, for stability when sorting (e.g. "aaa" > "AAA" with kCFCompareCaseInsensitive specified) */
 };
-typedef unsigned int CFStringCompareFlags;
+using CFStringCompareFlags = unsigned int;
 
-typedef enum {
+enum CFNumberType {
 	/* Fixed-width types */
 	kCFNumberSInt8Type = 1,
 	kCFNumberSInt16Type = 2,
 	kCFNumberSInt32Type = 3,
 	kCFNumberSInt64Type = 4,
 	kCFNumberFloat32Type = 5,
-	kCFNumberFloat64Type = 6,	/* 64-bit IEEE 754 */
+	kCFNumberFloat64Type = 6, /* 64-bit IEEE 754 */
 	/* Basic C types */
 	kCFNumberCharType = 7,
 	kCFNumberShortType = 8,
@@ -77,13 +56,10 @@ typedef enum {
 	kCFNumberNSIntegerType = 15,
 	kCFNumberCGFloatType = 16,
 	kCFNumberMaxType = 16
-} CFNumberType;
+};
 
-typedef enum {
+enum CFURLPathStyle {
 	kCFURLPOSIXPathStyle = 0,
 	// type 1 is deprecated
 	kCFURLWindowsPathStyle = 2
-} CFURLPathStyle;
-
-#endif
-
+};

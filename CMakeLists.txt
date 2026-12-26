@@ -61,14 +61,6 @@ set_target_properties(cfminimal PROPERTIES
     POSITION_INDEPENDENT_CODE ON # required when linking statically into shared libraries (e.g. OpenDL)
 )
 
-if(WIN32)
-    target_compile_definitions(cfminimal PRIVATE
-        UNICODE
-        _UNICODE
-        WIN32_LEAN_AND_MEAN
-    )
-endif()
-
 if(MSVC)
     target_compile_options(cfminimal PRIVATE
         /W3
