@@ -8,11 +8,6 @@
 #endif
 
 #ifdef CF_PLATFORM_WINDOWS
-//#   ifdef CFMINIMAL_EXPORTS
-//#       define CFMINIMAL_API __declspec(dllexport)
-//#   else
-//#       define CFMINIMAL_API __declspec(dllimport)
-//#   endif
 #   define CFMINIMAL_API  // currently not building this as a DLL ...
 #   ifdef _WIN64
 typedef __int64 ssize_t;
@@ -20,19 +15,11 @@ typedef __int64 ssize_t;
 typedef __int32 ssize_t;
 #   endif
 #   include <Windows.h> // for CDECL
-//#   define CDECL __cdecl
 #elif defined CF_PLATFORM_LINUX
 #   define CFMINIMAL_API __attribute__((visibility("default")))
 #   define CDECL
 #   include <sys/types.h> // for ssize_t
 #endif
-
-#include <stddef.h>
-#include <stdint.h>
-
-//#ifndef __cplusplus
-//#include <stdbool.h>
-//#endif
 
 // Minimal Core Foundation stuff ======
 typedef const void *CFTypeRef;
