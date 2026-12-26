@@ -71,7 +71,7 @@ namespace cf {
 		}
 
 		virtual bool operator <(const Object &b) const override {
-			auto otherURL = (const URL&)b;
+			const auto &otherURL = static_cast<const URL &>(b);
 			return *filePath < *otherURL.filePath;
 		}
 

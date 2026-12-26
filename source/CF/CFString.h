@@ -49,7 +49,7 @@ namespace cf {
 		std::string getUtf8String() const;
 
 		virtual bool operator <(const Object &b) const override {
-			auto other_str = (String &)b;
+			const auto &other_str = static_cast<const String &>(b);
 			return str.compare(other_str.str) < 0;
 		}
 

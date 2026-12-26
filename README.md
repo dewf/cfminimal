@@ -9,6 +9,7 @@ CFMinimal uses CMake on both Linux and Windows:
 ```sh
 cmake -S . -B build
 cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 To use CFMinimal from another CMake project:

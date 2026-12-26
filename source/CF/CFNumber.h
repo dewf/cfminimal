@@ -75,7 +75,7 @@ namespace cf {
 		}
 
 		virtual bool operator <(const Object &b) const override {
-			auto bNumber = (const Number&)b;
+			const auto &bNumber = static_cast<const Number &>(b);
 			if (ourType != bNumber.ourType) {
 				throw Exception("can't compare different Number types");
 			}

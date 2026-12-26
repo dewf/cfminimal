@@ -81,3 +81,15 @@ source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/source" FILES
     ${CFMINIMAL_SOURCES}
     ${CFMINIMAL_HEADERS}
 )
+
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set(CFMINIMAL_IS_TOP_LEVEL ON)
+else()
+    set(CFMINIMAL_IS_TOP_LEVEL OFF)
+endif()
+
+option(CFMINIMAL_BUILD_TESTS "Build cfminimal test suite" ${CFMINIMAL_IS_TOP_LEVEL})
+if(CFMINIMAL_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
